@@ -1,0 +1,50 @@
+[
+ {
+  "chapter": 2,
+  "section": 8,
+  "section_title": "Holder",
+  "section_desc": "The “holder” of a promissory note, bill of exchange or cheque means any person entitled in his own name to the possession thereof and to receive or recover the amount due thereon from the parties thereto.\nWhere the note, bill or cheque is lost or destroyed, its holder is the person so entitled at the time of such loss or destruction."
+ },
+ {
+  "chapter": 2,
+  "section": 9,
+  "section_title": "Holder in due course",
+  "section_desc": "Holder in due course, means any person who for consideration became the possessor of a promissory note, bill of exchange or cheque if payable to bearer, or the payee or indorsee thereof, if payable to order, before the amount mentioned in it became payable, and without having sufficient cause to believe that any defect existed in the title of the person from whom he derived his title."
+ },
+ {
+  "chapter": 17,
+  "section": 138,
+  "section_title": "Dishonour of cheque for insufficiency, etc., of funds in the account.",
+  "section_desc": "Where any cheque drawn by a person on an account maintained by him with a banker for payment of any amount of money to another person from out of that account for the discharge, in whole or in part, of any debt or other liability, is returned by the bank unpaid, either because of the amount of money standing to the credit of that account is insufficient to honour the cheque or that it exceeds the amount arranged to be paid from that account by an agreement made with that bank, such person shall be deemed to have committed an offence and shall, without prejudice to any other provision of this Act, be punished with imprisonment for a term which may be extended to two years, or with fine which may extend to twice the amount of the cheque, or with both:\nProvided that nothing contained in this section shall apply unless:\n\t\n\t\tthe cheque has been, presented to the bank within a period of six months from the date on which it is drawn or within the period of its validity, whichever is earlier;\n\t\tthe payee or the holder in due course of the cheque as the case may be, makes a demand for the payment of the said amount of money by giving a notice, in writing, to the drawer of the cheque, within thirty1 days of the receipt of information by him from the bank regarding the return of the cheque as unpaid; and\n\t\tthe drawer of such cheque fails to make the payment of the said amount of money to the payee or, as the case may be, to the holder in due course of the cheque, within fifteen days of the receipt of the said notice.\n\t\n\n1 Changed from fifteen by amendment act of 2015"
+ },
+ {
+  "chapter": 17,
+  "section": 139,
+  "section_title": "Presumption in favour of holder",
+  "section_desc": "It shall be presumed, unless the contrary is proved, that the holder of a cheque received the cheque of the nature referred to in section 138 for the discharge, in whole or in part, of any debt or other liability."
+ },
+ {
+  "chapter": 17,
+  "section": 141,
+  "section_title": "Offences by companies.",
+  "section_desc": "If the person committing an offence under section 138 is a company, every person who, at the time the offence was committed, was in charge of, and was responsible to, the company for the conduct of the business of the company, as well as the company, shall be deemed to be guilty of the offence and shall be liable to be proceeded against and punished accordingly:\nProvided that nothing contained in this sub-section shall render any person liable to punishment if he proves that the offence was committed without his knowledge, or that he had exercised all due diligence to prevent the commission of such offence.\n\t\tNotwithstanding anything contained in sub-section (1), where any offence under this Act has been committed by a company and it is proved that the offence has been committed with the consent or connivance of, or is attributable to, any neglect on the part of, any director, manager, secretary or other officer of the company, such director, manager, secretary or other officer shall also be deemed to be guilty of that offence and shall be liable to be proceeded against and punished accordingly."
+ },
+ {
+  "chapter": 17,
+  "section": 142,
+  "section_title": "Cognizance of offences",
+  "section_desc": "Notwithstanding anything contained in the Code of Criminal Procedure, 1973 (2 of 1974),-\n\t\n\t\tno court shall take cognizance of any offence punishable under section 138 except upon a complaint, in writing, made by the payee or, as the case may be, the holder in due course of the cheque;\n\t\tsuch complaint is made within one month of the date on which the cause of action arises under clause ( c ) of the proviso to section 138;\n\t\tno court inferior to that of a Metropolitan Magistrate or a Judicial Magistrate of the first class shall try any offence punishable under section 138."
+ },
+ {
+  "chapter": 17,
+  "section": "143A",
+  "section_title": "Power to direct interim compensation",
+  "section_desc": "Notwithstanding anything contained in the Code of Criminal Procedure, 1973, the Court trying an offence under section 138 may order the drawer of the cheque to pay interim compensation1 to the complainant—\n\t\t\n\t\t\tin a summary trial or a summons case, where he pleads not guilty to the accusation made in the complaint; and\n\t\t\tin any other case, upon framing of charge.\n\t\t\n\t\tThe interim compensation under sub-section (1) shall not exceed twenty percent of the amount of the cheque.\n\t\tThe interim compensation shall be paid within sixty days from the date of the order under sub-section (1), or within such further period not exceeding thirty days as may be directed by the Court on sufficient cause being shown by the drawer of the\ncheque.\n\t\tIf the drawer of the cheque is acquitted, the Court shall direct the complainant to repay to the drawer the amount of interim compensation, with interest at the bank rate as published by the Reserve Bank of India, prevalent at the beginning of the relevant financial year, within sixty days from the date of the order, or within such further period not exceeding thirty days as may be directed by the Court on sufficient cause being shown by the complainant.\n\t\tThe interim compensation payable under this section may be recovered as if it were a fine under section 421 of the Code of Criminal Procedure, 1973.\n\t\tThe amount of fine imposed under section 138 or the amount of compensation awarded under section 357 of the Code of Criminal Procedure, 1973, shall be reduced by the amount paid or recovered as interim compensation under this section.\n\t\n\n1 Negotiable Instruments (Amendment) Act, 2018"
+ },
+ {
+  "chapter": 17,
+  "section": 147,
+  "section_title": "Offences to be compoundable",
+  "section_desc": "Notwithstanding anything contained in the Code of Criminal Procedure, 1973 (2 of 1974), every offence punishable under this Act shall be compoundable."
+ }
+]
