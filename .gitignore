@@ -1,0 +1,23 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# secrets / local config
+.env
+
+# generated: rebuilt by scripts/ingest.py
+var/
+
+# downloaded data: re-download with scripts/fetch_*.py
+data/raw/
+
+# os / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
