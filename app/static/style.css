@@ -1,0 +1,84 @@
+:root {
+  --ink: #1d232a;
+  --muted: #66707a;
+  --line: #dde1e5;
+  --bg: #f6f5f2;
+  --accent: #7a2e2e;
+  --cite: #fff4d6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.55 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+header .brand { font-weight: bold; font-size: 20px; color: var(--accent); text-decoration: none; }
+header nav a { margin-left: 18px; color: var(--ink); text-decoration: none; font-family: system-ui, sans-serif; font-size: 14px; }
+
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 20px 24px; margin-bottom: 18px; }
+h1, h2 { margin-top: 0; }
+
+label { display: block; font: 13px system-ui, sans-serif; color: var(--muted); margin: 10px 0 4px; }
+input, textarea, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}
+.row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+
+button {
+  margin-top: 14px;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font: 15px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.error { color: #a40000; }
+.ok { color: #1d6b2a; }
+.warn { background: #fdecea; padding: 6px 10px; border-radius: 4px; font-size: 14px; }
+
+.tag {
+  font: 11px system-ui, sans-serif;
+  background: #eef0f2;
+  padding: 2px 7px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+.answer { white-space: normal; }
+a.cite { text-decoration: none; background: var(--cite); padding: 0 2px; border-radius: 3px; color: var(--accent); }
+
+.source { border-top: 1px solid var(--line); padding: 10px 0; }
+.source.cited { border-left: 3px solid var(--accent); padding-left: 10px; }
+.source:target { background: var(--cite); }
+.src-head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin-top: 4px; }
+pre { white-space: pre-wrap; font: 14px/1.5 Georgia, serif; background: #fafafa; padding: 10px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+
+footer { text-align: center; color: var(--muted); font: 12px system-ui, sans-serif; padding: 24px; }

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Ask the case file</h1>
+  <p class="muted">{{ stats.documents }} documents, {{ stats.chunks }} chunks indexed.
+    {% if stats.documents == 0 %}<a href="/documents">Upload something first.</a>{% endif %}</p>
+
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <form method="post" action="/ask">
+    <label for="question">Question</label>
+    <textarea id="question" name="question" rows="3" required
+      placeholder="e.g. Within how many days must a demand notice be sent after a cheque bounces?">{{ form.question or "" }}</textarea>
+
+    <div class="row">
+      <div>
+        <label for="court">Court (optional)</label>
+        <input id="court" name="court" value="{{ form.court or '' }}" placeholder="Supreme Court of India">
+      </div>
+      <div>
+        <label for="year">Year (optional)</label>
+        <input id="year" name="year" value="{{ form.year or '' }}" placeholder="2024" inputmode="numeric">
+      </div>
+      <div>
+        <label for="mode">Retrieval</label>
+        <select id="mode" name="mode">
+          {% for m in ["hybrid", "keyword", "vector"] %}
+          <option value="{{ m }}" {% if (form.mode or "hybrid") == m %}selected{% endif %}>{{ m }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+{% if result %}
+<section class="card">
+  <h2>Answer <span class="tag">{{ result.mode }}</span></h2>
+  {% for w in result.warnings %}<p class="warn">{{ w }}</p>{% endfor %}
+  <div class="answer">{{ result.answer | cite_links }}</div>
+  <p class="muted small">retrieval {{ result.timing_ms.retrieve }} ms, generation {{ result.timing_ms.generate }} ms</p>
+</section>
+
+<section class="card">
+  <h2>Sources</h2>
+  {% for s in result.sources %}
+  <article class="source {% if loop.index in result.cited %}cited{% endif %}" id="src-{{ loop.index }}">
+    <div class="src-head">
+      <strong>[{{ loop.index }}] {{ s.title }}</strong>
+      <span class="muted">{{ s.label }}{% if s.court %} &middot; {{ s.court }}{% endif %}{% if s.year %} &middot; {{ s.year }}{% endif %}</span>
+      <span class="tag">{{ s.via }}</span>
+    </div>
+    <details>
+      <summary>{{ s.text[:220] }}{% if s.text|length > 220 %}...{% endif %}</summary>
+      <pre>{{ s.text }}</pre>
+    </details>
+  </article>
+  {% else %}
+  <p class="muted">No sources matched.</p>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
