@@ -1,84 +1,290 @@
+/* JollyG AI
+   A conversation: your question on the right in a blue-washed bubble,
+   JollyG's answer on the left in plain type, its sources listed underneath
+   like footnotes in a judgment. */
+
 :root {
-  --ink: #1d232a;
-  --muted: #66707a;
-  --line: #dde1e5;
-  --bg: #f6f5f2;
-  --accent: #7a2e2e;
-  --cite: #fff4d6;
+  --paper: #fdfdfb;
+  --ink: #1e2329;
+  --pen: #23408e;      /* citation numbers, links, the JollyG mark */
+  --muted: #5e6672;
+  --rule: #dcdfe4;
+  --tape: #9e1b32;     /* warnings only */
+  --wash: #eef1f8;     /* your bubble, a source you just jumped to */
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --column: 44rem;
 }
 
 * { box-sizing: border-box; }
 
+html { background: var(--paper); }
+
 body {
   margin: 0;
-  font: 16px/1.55 Georgia, "Times New Roman", serif;
   color: var(--ink);
-  background: var(--bg);
+  font: 400 1.125rem/1.6 var(--serif);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 28px;
-  background: #fff;
-  border-bottom: 1px solid var(--line);
+a { color: var(--pen); }
+
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+.hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
 }
-header .brand { font-weight: bold; font-size: 20px; color: var(--accent); text-decoration: none; }
-header nav a { margin-left: 18px; color: var(--ink); text-decoration: none; font-family: system-ui, sans-serif; font-size: 14px; }
 
-main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+/* --- masthead: just the name --- */
 
-.card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 20px 24px; margin-bottom: 18px; }
-h1, h2 { margin-top: 0; }
-
-label { display: block; font: 13px system-ui, sans-serif; color: var(--muted); margin: 10px 0 4px; }
-input, textarea, select {
-  width: 100%;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  font: inherit;
+.masthead {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 0;
 }
-.row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
-@media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
 
-button {
-  margin-top: 14px;
-  padding: 9px 20px;
+.wordmark {
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* --- thread --- */
+
+.thread {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 12rem;   /* room for the desk pinned at the bottom */
+}
+
+.opening h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.opening p { margin: 0 0 1rem; }
+
+.examples p { margin-bottom: 0.25rem; color: var(--muted); }
+.examples ul { margin: 0; padding: 0; list-style: none; }
+.examples li { margin: 0.35rem 0; }
+
+.example {
+  padding: 0;
   border: 0;
-  border-radius: 4px;
-  background: var(--accent);
-  color: #fff;
-  font: 15px system-ui, sans-serif;
+  background: none;
+  color: var(--pen);
+  font: italic 400 1.125rem/1.5 var(--serif);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pen) 35%, transparent);
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
+.example:hover { text-decoration-color: var(--pen); }
 
-.muted { color: var(--muted); }
-.small { font-size: 13px; }
-.error { color: #a40000; }
-.ok { color: #1d6b2a; }
-.warn { background: #fdecea; padding: 6px 10px; border-radius: 4px; font-size: 14px; }
+.exchange { margin-bottom: 2.5rem; }
 
-.tag {
-  font: 11px system-ui, sans-serif;
-  background: #eef0f2;
-  padding: 2px 7px;
-  border-radius: 10px;
-  vertical-align: middle;
+/* --- messages --- */
+
+.msg { margin-bottom: 1.5rem; }
+
+.who {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
 }
 
-.answer { white-space: normal; }
-a.cite { text-decoration: none; background: var(--cite); padding: 0 2px; border-radius: 3px; color: var(--accent); }
+/* yours: right side, in a bubble */
+.from-you {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 15%;
+}
 
-.source { border-top: 1px solid var(--line); padding: 10px 0; }
-.source.cited { border-left: 3px solid var(--accent); padding-left: 10px; }
-.source:target { background: var(--cite); }
-.src-head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
-details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin-top: 4px; }
-pre { white-space: pre-wrap; font: 14px/1.5 Georgia, serif; background: #fafafa; padding: 10px; }
+.bubble {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 14px 14px 4px 14px;   /* the flat corner points at you */
+  background: var(--wash);
+  line-height: 1.45;
+  white-space: pre-line;
+}
 
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+/* JollyG's: left side, plain type, no bubble, so long answers read like a page */
+.from-jollyg { margin-right: 6%; }
 
-footer { text-align: center; color: var(--muted); font: 12px system-ui, sans-serif; padding: 24px; }
+.from-jollyg .who { display: flex; align-items: center; gap: 0.45rem; color: var(--ink); font-weight: 600; }
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--pen);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.answer { padding-left: 1.8rem; }   /* lines up with the name, past the mark */
+.answer p { margin: 0 0 1rem; }
+.answer p:last-child { margin-bottom: 0; }
+
+.note { color: var(--muted); font-size: 0.95rem; }
+
+.warning {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--tape);
+  color: var(--tape);
+  font-size: 0.95rem;
+}
+
+.pending { padding-left: 1.8rem; color: var(--muted); font-style: italic; }
+
+sup { line-height: 0; }
+
+.cite {
+  padding: 0 0.1em;
+  color: var(--pen);
+  font-size: 0.8em;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cite:hover { text-decoration: underline; }
+
+/* --- sources, under the answer --- */
+
+.sources-title {
+  margin: 1.25rem 0 0.4rem 1.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.authorities {
+  margin: 0 0 0 1.8rem;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  counter-reset: note;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.authorities li {
+  counter-increment: note;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 2rem;
+}
+
+/* sources the answer actually relied on are in full ink; the rest stay grey */
+.authorities li.relied { color: var(--ink); }
+
+.authorities summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  padding: 0.45rem 0 0.45rem 1.6rem;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+.authorities summary::-webkit-details-marker { display: none; }
+
+.authorities summary::before {
+  content: counter(note);
+  position: absolute;
+  left: 0;
+  color: var(--pen);
+  font-weight: 600;
+}
+
+.where { font-weight: 600; }
+.authorities cite { font-style: italic; }
+.court::before { content: "\00b7\00a0"; }
+
+.authorities blockquote {
+  max-height: 18rem;
+  overflow: auto;
+  margin: 0 0 0.75rem 1.6rem;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  border-left: 2px solid var(--rule);
+  color: var(--ink);
+  white-space: pre-line;   /* keep the Act's line breaks, drop its stray indents */
+}
+
+.authorities li.flash { background: var(--wash); transition: background 1.2s ease-out; }
+
+/* --- desk: the composer pinned to the bottom --- */
+
+.desk {
+  position: fixed;
+  inset: auto 0 0 0;
+  padding: 0.9rem 1.5rem 0.6rem;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.desk > * {
+  max-width: calc(var(--column) - 3rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.composer { display: flex; gap: 0.75rem; align-items: flex-end; }
+
+.composer textarea {
+  flex: 1;
+  min-height: 2.9rem;
+  max-height: 12rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.125rem/1.5 var(--serif);
+  resize: none;
+}
+.composer textarea:focus { outline: none; border-color: var(--pen); }
+
+button[type="submit"] {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--pen);
+  border-radius: 3px;
+  background: var(--pen);
+  color: #fff;
+  font: 500 1rem/1.5 var(--serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+button[type="submit"]:disabled { opacity: 0.55; cursor: progress; }
+
+.fineprint { margin-top: 0.4rem; color: var(--muted); font-size: 0.8rem; }
+
+/* --- narrow screens --- */
+
+@media (max-width: 640px) {
+  .opening h1 { font-size: 1.8rem; }
+  .thread { padding-top: 1.75rem; }
+  .from-you { margin-left: 10%; }
+  .from-jollyg { margin-right: 0; }
+  .answer, .pending { padding-left: 0; }
+  .sources-title, .authorities { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .authorities li.flash { transition: none; }
+}

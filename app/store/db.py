@@ -129,3 +129,15 @@ def stats(conn):
     docs = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
     chunks = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
     return {"documents": docs, "chunks": chunks}
+
+
+def library_summary(conn):
+    """What the assistant can search, for the opening screen."""
+    acts = [r["title"] for r in conn.execute(
+        "SELECT title FROM documents WHERE doc_type = 'statute' ORDER BY year, title")]
+    judgments = conn.execute(
+        "SELECT COUNT(*) FROM documents WHERE doc_type = 'judgment'").fetchone()[0]
+    other = conn.execute(
+        "SELECT COUNT(*) FROM documents WHERE doc_type NOT IN ('statute', 'judgment') "
+        "OR doc_type IS NULL").fetchone()[0]
+    return {"acts": acts, "judgments": judgments, "other": other}

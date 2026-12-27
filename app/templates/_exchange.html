@@ -1,0 +1,36 @@
+{% set r = ex.result %}
+<article class="exchange" id="{{ ex.id }}">
+  <div class="msg from-you">
+    <p class="who">You</p>
+    <p class="bubble">{{ ex.question }}</p>
+  </div>
+
+  <div class="msg from-jollyg">
+    <p class="who"><span class="mark" aria-hidden="true">J</span>JollyG AI</p>
+    <div class="answer">
+      {% if r.mode == "extractive" and not r.warnings %}
+      <p class="note">No language model is connected, so these are the closest passages rather than a written answer.</p>
+      {% endif %}
+      {% for w in r.warnings %}<p class="warning">{{ w }}</p>{% endfor %}
+      {{ r.answer | answer_html(ex.id) }}
+    </div>
+
+    {% if r.sources %}
+    <p class="sources-title">Sources</p>
+    <ol class="authorities" aria-label="Sources for this answer">
+      {% for s in r.sources %}
+      <li id="{{ ex.id }}-a{{ loop.index }}"{% if loop.index in r.cited %} class="relied"{% endif %}>
+        <details>
+          <summary>
+            <span class="where">{{ s.label | pinpoint }}</span>
+            <cite>{{ s.title | case_name }}</cite>
+            {% if s.court and s.court != "Parliament of India" %}<span class="court">{{ s.court | court_short }}{% if s.year %}, {{ s.year }}{% endif %}</span>{% endif %}
+          </summary>
+          <blockquote>{{ s.text }}</blockquote>
+        </details>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </div>
+</article>

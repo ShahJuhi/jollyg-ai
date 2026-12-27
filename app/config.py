@@ -27,6 +27,11 @@ class Settings:
     chunk_tokens: int = int(os.getenv("CHUNK_TOKENS", 200))
     chunk_overlap: int = int(os.getenv("CHUNK_OVERLAP", 40))
     top_k: int = int(os.getenv("TOP_K", 6))
+    # The hash embedder adds noise to hybrid search (eval: keyword 1.00 vs hybrid 0.90 hit@5),
+    # so keyword is the default until a real embedder is switched on.
+    retrieval_mode: str = os.getenv("RETRIEVAL_MODE") or (
+        "keyword" if os.getenv("EMBED_BACKEND", "hash") == "hash" else "hybrid"
+    )
     llm_base_url: str = os.getenv("LLM_BASE_URL", "")
     llm_model: str = os.getenv("LLM_MODEL", "")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")

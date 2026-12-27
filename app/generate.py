@@ -21,6 +21,18 @@ Answer ONLY from the numbered sources provided. Rules:
   reads a section differently from the bare text, point that out.
 - Be concise. This is research support, not legal advice."""
 
+# Small local models (3B) drop rules from the top of a long prompt but follow the
+# last line they read. Seen with llama3.2:3b: right answer, no [n] at all.
+FORMAT_REMINDER = (
+    "Answer in 1 to 3 sentences. End every sentence with the number of the source "
+    "it comes from in square brackets, for example [3]."
+)
+
+NOTHING_FOUND = (
+    "Nothing in the library matches this question. Try the words an Act or judgment "
+    "would use, or add the document you have in mind."
+)
+
 CITE = re.compile(r"\[(\d+)\]")
 
 
@@ -38,9 +50,10 @@ def check_citations(answer, n_sources):
     bad = sorted(n for n in cited if n < 1 or n > n_sources)
     warnings = []
     if bad:
-        warnings.append(f"Answer cites sources that weren't provided: {bad}")
+        nums = ", ".join(f"[{n}]" for n in bad)
+        warnings.append(f"This answer cites {nums}, which is not one of the authorities found. Ignore that citation.")
     if not cited and "do not answer" not in answer.lower():
-        warnings.append("Answer has no citations - treat it as unverified.")
+        warnings.append("This answer cites no authority. Check it against the side notes before relying on it.")
     return sorted(cited - set(bad)), warnings
 
 
@@ -53,7 +66,7 @@ def call_llm(settings, question, context):
         "temperature": 0.1,  # we want boring and faithful, not creative
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Sources:\n\n{context}\n\nQuestion: {question}"},
+            {"role": "user", "content": f"Sources:\n\n{context}\n\nQuestion: {question}\n\n{FORMAT_REMINDER}"},
         ],
     }
     url = settings.llm_base_url.rstrip("/") + "/chat/completions"
@@ -65,17 +78,18 @@ def call_llm(settings, question, context):
 def extractive_answer(passages):
     # no LLM configured: show the best passages instead of pretending
     if not passages:
-        return "Nothing relevant found in the indexed documents."
-    lines = ["No LLM configured, so here are the most relevant passages:"]
+        return NOTHING_FOUND
+    # the page explains that these are passages, not an answer
+    lines = []
     for i, p in enumerate(passages[:3], 1):
         snippet = " ".join(p["text"].split()[:60])
-        lines.append(f"[{i}] {p['title']} ({p['label']}): {snippet}...")
+        lines.append(f"{snippet}… [{i}]")
     return "\n\n".join(lines)
 
 
 def answer(settings, question, passages):
     if not passages:
-        return {"answer": "Nothing relevant found in the indexed documents.",
+        return {"answer": NOTHING_FOUND,
                 "cited": [], "warnings": [], "mode": "none"}
 
     if not settings.llm_base_url:
@@ -86,7 +100,7 @@ def answer(settings, question, passages):
         text = call_llm(settings, question, build_context(passages))
     except httpx.HTTPError as e:
         return {"answer": extractive_answer(passages), "cited": [],
-                "warnings": [f"LLM call failed ({e.__class__.__name__}), fell back to passages."],
+                "warnings": [f"The language model did not respond ({e.__class__.__name__}), so these are the closest passages. Check that Ollama is running."],
                 "mode": "extractive"}
 
     cited, warnings = check_citations(text, len(passages))
