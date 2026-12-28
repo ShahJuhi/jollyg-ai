@@ -32,7 +32,7 @@ Needs Python 3.11+ and Git. Windows PowerShell shown; on Mac/Linux activate with
 `source .venv/bin/activate`.
 
 ```powershell
-git clone https://github.com/<your-username>/jollyg-ai.git
+git clone https://github.com/ShahJuhi/jollyg-ai.git
 cd jollyg-ai
 python -m venv .venv
 .venv\Scripts\Activate.ps1
