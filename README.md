@@ -2,8 +2,7 @@
 
 JollyG is a legal research assistant for Indian law. Ask a question in plain English and it answers from the actual text of the Act or the judgment, citing the section or paragraph it used.
 
-
-![JollyG AI answering a question about the demand notice period for a bounced cheque](assets/demo.png)
+![JollyG AI answering a question about the demand notice period for a bounced cheque](assets/jollygai_demo.png)
 
 ## Data used:
 
@@ -26,7 +25,6 @@ I kept it to one topic on purpose. When the Act and the judgments cover the same
 6. **Answer.** A local model (Ollama) gets only the top chunks and must cite them as [1], [2].
 
    If it cites something that doesn't exist, or nothing at all, the page flags it.
-
 
 ## Run it
 
